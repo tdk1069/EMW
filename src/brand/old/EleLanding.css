@@ -1,0 +1,231 @@
+/* ---- Design tokens -------------------------------------------------- */
+.elephant-scene {
+    --ink: #0d0b09;
+    --ink-raised: #17130f;
+    --parchment: #cbb894;
+    --parchment-dim: #9c8f74;
+    --elephant: #8a3324;
+    --elephant-bright: #b2482f;
+    --brass: #9c8446;
+    --moss: #333d2e;
+    --ash: #4a453d;
+
+    --font-display: 'Cinzel', 'Times New Roman', serif;
+    --font-body: 'EB Garamond', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---- Scene / atmosphere ---------------------------------------------- */
+.elephant-scene {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(120% 90% at 50% 30%, #241d16 0%, var(--ink) 60%, #060504 100%);
+    overflow: hidden;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.elephant-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 100% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.elephant-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -55%);
+    background: radial-gradient(circle, rgba(138, 51, 36, 0.35) 0%, rgba(138, 51, 36, 0) 70%);
+    pointer-events: none;
+    animation: elephant-breathe 8s ease-in-out infinite;
+}
+
+@keyframes elephant-breathe {
+    0%, 100% { opacity: 0.55; transform: translate(-50%, -55%) scale(1); }
+    50%      { opacity: 0.9;  transform: translate(-50%, -55%) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elephant-glow { animation: none; opacity: 0.7; }
+}
+
+/* ---- Card -------------------------------------------------------------- */
+.elephant-card {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    padding: 40px 36px 32px;
+    background: linear-gradient(180deg, var(--ink-raised) 0%, #120f0c 100%);
+    border: 1px solid var(--ash);
+    border-radius: 2px;
+    box-shadow:
+        0 0 0 1px rgba(156, 132, 70, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.55);
+    text-align: center;
+}
+
+.elephant-wordmark {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--parchment);
+}
+
+/* ---- Sigil divider (signature element) --------------------------------- */
+.elephant-sigil {
+    width: 140px;
+    height: 32px;
+    margin: 14px auto 10px;
+    overflow: visible;
+}
+
+.elephant-sigil-line {
+    stroke: var(--brass);
+    stroke-width: 1;
+    opacity: 0.55;
+}
+
+.elephant-sigil-mark path {
+    fill: none;
+    stroke: var(--brass);
+    stroke-width: 1.25;
+}
+
+.elephant-sigil-core {
+    fill: var(--elephant-bright);
+    stroke: none;
+    opacity: 0.85;
+}
+
+.elephant-tagline {
+    margin: 0 0 28px;
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--parchment-dim);
+}
+
+/* ---- Form -------------------------------------------------------------- */
+.elephant-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.elephant-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.elephant-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--parchment-dim);
+}
+
+.elephant-field input {
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: var(--parchment);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--ash);
+    border-radius: 1px;
+    padding: 10px 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.elephant-field input:focus-visible {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 2px rgba(156, 132, 70, 0.25);
+}
+
+.elephant-field input::placeholder {
+    color: var(--ash);
+}
+
+/* ---- Actions ------------------------------------------------------------ */
+.elephant-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.elephant-button {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.elephant-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.elephant-button-primary {
+    background: linear-gradient(180deg, var(--elephant-bright) 0%, var(--elephant) 100%);
+    border: 1px solid var(--elephant-bright);
+    color: #f2e6d3;
+}
+
+.elephant-button-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #c25636 0%, var(--elephant-bright) 100%);
+}
+
+.elephant-button-ghost {
+    background: transparent;
+    border: 1px solid var(--ash);
+    color: var(--parchment-dim);
+}
+
+.elephant-button-ghost:hover:not(:disabled) {
+    border-color: var(--brass);
+    color: var(--parchment);
+}
+
+.elephant-button:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 2px;
+}
+
+/* ---- Status line --------------------------------------------------------- */
+.elephant-status {
+    margin: 22px 0 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ash);
+}
+
+/* ---- Mobile -------------------------------------------------------------- */
+@media (max-width: 420px) {
+    .elephant-card {
+        padding: 32px 24px 26px;
+    }
+    .elephant-wordmark {
+        font-size: 24px;
+    }
+}

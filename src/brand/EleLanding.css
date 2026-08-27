@@ -13,6 +13,9 @@
     --font-display: 'Cinzel', 'Times New Roman', serif;
     --font-body: 'EB Garamond', Georgia, serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --parallax-x: 0px;
+    --parallax-y: 0px;
 }
 
 /* ---- Scene / atmosphere ---------------------------------------------- */
@@ -34,18 +37,32 @@
     inset: 0;
     pointer-events: none;
     background: radial-gradient(120% 100% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+    z-index: 1;
+}
+
+/* Faint film-grain texture for warmth — kills the "flat CSS gradient" look. */
+.elephant-grain {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .elephant-glow {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: calc(50% + var(--parallax-y));
+    left: calc(50% + var(--parallax-x));
     width: 520px;
     height: 520px;
     transform: translate(-50%, -55%);
     background: radial-gradient(circle, rgba(138, 51, 36, 0.35) 0%, rgba(138, 51, 36, 0) 70%);
     pointer-events: none;
     animation: elephant-breathe 8s ease-in-out infinite;
+    transition: left 0.4s ease-out, top 0.4s ease-out;
+    z-index: 1;
 }
 
 @keyframes elephant-breathe {
@@ -53,13 +70,42 @@
     50%      { opacity: 0.9;  transform: translate(-50%, -55%) scale(1.08); }
 }
 
+/* ---- Embers ------------------------------------------------------------ */
+.elephant-embers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.elephant-ember {
+    position: absolute;
+    bottom: -5%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--elephant-bright) 0%, rgba(178, 72, 47, 0) 70%);
+    opacity: 0;
+    animation-name: elephant-ember-rise;
+    animation-timing-function: ease-in;
+    animation-iteration-count: infinite;
+}
+
+@keyframes elephant-ember-rise {
+    0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+    8%   { opacity: 0.85; }
+    80%  { opacity: 0.35; }
+    100% { transform: translate(var(--drift), -115vh) scale(1); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .elephant-glow { animation: none; opacity: 0.7; }
+    .elephant-embers { display: none; }
 }
 
 /* ---- Card -------------------------------------------------------------- */
 .elephant-card {
     position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 360px;
     padding: 40px 36px 32px;
@@ -70,6 +116,16 @@
         0 0 0 1px rgba(156, 132, 70, 0.08),
         0 24px 60px rgba(0, 0, 0, 0.55);
     text-align: center;
+    animation: elephant-card-in 0.6s ease-out;
+}
+
+@keyframes elephant-card-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elephant-card { animation: none; }
 }
 
 .elephant-wordmark {
@@ -106,6 +162,16 @@
     fill: var(--elephant-bright);
     stroke: none;
     opacity: 0.85;
+    animation: elephant-sigil-pulse 4s ease-in-out infinite;
+}
+
+@keyframes elephant-sigil-pulse {
+    0%, 100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .elephant-sigil-core { animation: none; }
 }
 
 .elephant-tagline {
@@ -115,6 +181,7 @@
     font-size: 14px;
     line-height: 1.5;
     color: var(--parchment-dim);
+    min-height: 2.6em;
 }
 
 /* ---- Form -------------------------------------------------------------- */
@@ -176,7 +243,7 @@
     padding: 12px 16px;
     border-radius: 1px;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
 }
 
 .elephant-button:disabled {
@@ -192,6 +259,7 @@
 
 .elephant-button-primary:hover:not(:disabled) {
     background: linear-gradient(180deg, #c25636 0%, var(--elephant-bright) 100%);
+    transform: translateY(-1px);
 }
 
 .elephant-button-ghost {
@@ -203,6 +271,11 @@
 .elephant-button-ghost:hover:not(:disabled) {
     border-color: var(--brass);
     color: var(--parchment);
+    transform: translateY(-1px);
+}
+
+.elephant-button:active:not(:disabled) {
+    transform: translateY(0);
 }
 
 .elephant-button:focus-visible {
@@ -210,9 +283,18 @@
     outline-offset: 2px;
 }
 
-/* ---- Status line --------------------------------------------------------- */
+/* ---- Hint / status --------------------------------------------------- */
+.elephant-hint {
+    margin: 18px 0 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--parchment-dim);
+    opacity: 0.85;
+}
+
 .elephant-status {
-    margin: 22px 0 0;
+    margin: 14px 0 0;
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.1em;
