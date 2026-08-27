@@ -1,23 +1,23 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@delwing/mudix/styles.css';
-import { MudixApp } from '@delwing/mudix';
+import '@mudlet/mudlet-web/styles.css';
+import { MudletWebApp } from '@mudlet/mudlet-web';
 import { EmbervaleLanding } from './EmbervaleLanding';
 import embervalePkg from './packages/embervale.mpackage?url';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <MudixApp brand={{
+        <MudletWebApp brand={{
             appName: 'Embervale',
             tagline: 'The ashes remember.',
             aboutText:
-                'Embervale is a fictional MUD — a demonstration of the mudix white-label client. ' +
+                'Embervale is a fictional MUD — a demonstration of the Mudlet Web white-label client. ' +
                 'The world you see is drawn entirely by a bundled Lua package: gauges, labels, ' +
                 'windows and events, all running in your browser with no server attached.',
             repoUrl: undefined,
             mud: { mode: 'mud', host: 'embervale.example', port: 4000 },
             profileMode: 'perLogin',
-            stockPackages: false,
+            // Exactly these — a brand list replaces the stock defaults entirely.
             packages: [
                 { name: 'embervale', filename: 'embervale.mpackage', url: embervalePkg, version: '1.2', removable: false },
             ],

@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { useBrandLogin, type LandingProps } from '@delwing/mudix';
+import { useBrandLogin, type LandingProps } from '@mudlet/mudlet-web';
 import './landing.css';
 
 /**
@@ -52,7 +52,7 @@ export function EmbervaleLanding({ openProfile, ensureBrandProfile, openSettings
             <footer className="ev-footer">
                 <span>Embervale is fiction</span>
                 <span aria-hidden="true">·</span>
-                <a href="https://github.com/Delwing/mudix" target="_blank" rel="noreferrer">built on mudix</a>
+                <a href="https://github.com/Mudlet/mudlet-web" target="_blank" rel="noreferrer">built on Mudlet Web</a>
             </footer>
         </div>
     );

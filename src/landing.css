@@ -168,7 +168,7 @@
 .ev-footer a:hover { color: var(--ash); text-decoration: underline; }
 
 /* ── In-session toolbar (brand.toolbar.className) ──────────────────────
- * Proof that a brand can restyle the top bar's buttons entirely: mudix's
+ * Proof that a brand can restyle the top bar's buttons entirely: Mudlet Web's
  * flat ghost buttons become ember-rimmed pills with mono small-caps. */
 .ev-toolbar .brand {
     font-family: Georgia, serif;

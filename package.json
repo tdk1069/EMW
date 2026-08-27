@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Embervale - a fictional MUD used as the mudix white-label showcase: custom landing, theme, toolbar and a scripted demo UI",
+  "description": "Embervale - a fictional MUD used as the Mudlet Web white-label showcase: custom landing, theme, toolbar and a scripted demo UI",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "build:pkg": "node scripts/build-pkg.mjs",
@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@delwing/mudix": "^0.0.2",
+    "@mudlet/mudlet-web": "^0.4.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
