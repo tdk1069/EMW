@@ -3,53 +3,27 @@ import { createRoot } from 'react-dom/client';
 import '@mudlet/mudlet-web/styles.css';
 import { MudletWebApp } from '@mudlet/mudlet-web';
 import { EmbervaleLanding } from './EmbervaleLanding';
-import embervalePkg from './packages/embervale.mpackage?url';
+
+import eleUiPackage from './assets/EleUI2.mpackage?url';
+import { EleLanding } from './brand/EleLanding';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
         <MudletWebApp brand={{
-            appName: 'Embervale',
-            tagline: 'The ashes remember.',
-            aboutText:
-                'Embervale is a fictional MUD — a demonstration of the Mudlet Web white-label client. ' +
-                'The world you see is drawn entirely by a bundled Lua package: gauges, labels, ' +
-                'windows and events, all running in your browser with no server attached.',
-            repoUrl: undefined,
+            appName: 'EleMudWeb',
+	    proxyUrl: 'wss://mudix-proxy.tdk1069.workers.dev',
             mud: { mode: 'mud', host: 'embervale.example', port: 4000 },
             profileMode: 'perLogin',
             // Exactly these — a brand list replaces the stock defaults entirely.
             packages: [
-                { name: 'embervale', filename: 'embervale.mpackage', url: embervalePkg, version: '1.2', removable: false },
+                { 
+			name: 'EleUI2', 
+			filename: 'EleUI2.mpackage', 
+			url: eleUiPackage, 
+			version: '1.98.0', 
+			removable: false },
             ],
-            themes: [{
-                id: 'ember',
-                label: 'Ember',
-                variables: {
-                    '--accent': '#e2703a',
-                    '--accent-dim': '#8a4222',
-                    '--accent-glow': 'rgba(226, 112, 58, 0.18)',
-                    '--accent-focus': 'rgba(226, 112, 58, 0.30)',
-                    '--bg': '#0c0a09',
-                    '--bg-surface': '#121010',
-                    '--bg-input': '#1a1512',
-                    '--border': '#382c24',
-                    '--text': '#ddd3c6',
-                    '--text-dim': '#7d6f61',
-                },
-            }],
-            defaultTheme: 'ember',
-            availableThemes: ['ember', 'dark'],
-            toolbar: {
-                hide: ['reportBug'],
-                className: 'ev-toolbar',
-                buttons: [{
-                    id: 'roll',
-                    label: 'Roll d20',
-                    title: 'Ask the mountain',
-                    onClick: ctx => ctx.raiseEvent('embervale.roll', 20),
-                }],
-            },
-            Landing: EmbervaleLanding,
+            Landing: EleLanding,
         }} />
     </StrictMode>,
 );
