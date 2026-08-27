@@ -101,6 +101,7 @@ export function EleLanding({ openProfile, ensureBrandProfile }: LandingProps) {
         <div className="elephant-scene" ref={sceneRef} onPointerMove={handlePointerMove}>
             <div className="elephant-vignette" aria-hidden="true" />
             <div className="elephant-grain" aria-hidden="true" />
+            <div className="elephant-skin-texture" aria-hidden="true" />
             <div className="elephant-glow" aria-hidden="true" />
 
             <div className="elephant-embers" aria-hidden="true">

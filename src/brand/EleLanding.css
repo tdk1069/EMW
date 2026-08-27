@@ -1,14 +1,14 @@
 /* ---- Design tokens -------------------------------------------------- */
 .elephant-scene {
-    --ink: #0d0b09;
-    --ink-raised: #17130f;
-    --parchment: #cbb894;
-    --parchment-dim: #9c8f74;
-    --elephant: #8a3324;
-    --elephant-bright: #b2482f;
-    --brass: #9c8446;
-    --moss: #333d2e;
-    --ash: #4a453d;
+    --ink: #101215;
+    --ink-raised: #1b1e22;
+    --parchment: #d9d4c8;       /* ivory / tusk — primary text */
+    --parchment-dim: #9a9a98;   /* dim ivory-grey — secondary text */
+    --elephant: #5c6169;        /* elephant-hide slate — borders, ghost accents */
+    --elephant-bright: #838a94; /* lighter skin highlight */
+    --brass: #b3925a;           /* gold fittings — sigil, CTA */
+    --spark: #e0a648;           /* warm ember/spark accent — deliberately NOT grey, for contrast */
+    --ash: #3c3f44;
 
     --font-display: 'Cinzel', 'Times New Roman', serif;
     --font-body: 'EB Garamond', Georgia, serif;
@@ -26,7 +26,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(120% 90% at 50% 30%, #241d16 0%, var(--ink) 60%, #060504 100%);
+    background: radial-gradient(120% 90% at 50% 30%, #24272b 0%, var(--ink) 60%, #050607 100%);
     overflow: hidden;
     padding: 24px;
     box-sizing: border-box;
@@ -40,7 +40,7 @@
     z-index: 1;
 }
 
-/* Faint film-grain texture for warmth — kills the "flat CSS gradient" look. */
+/* Fine film-grain — kills the flat-gradient look. */
 .elephant-grain {
     position: absolute;
     inset: -20%;
@@ -51,6 +51,19 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Large-scale mottling — the actual "elephant skin" effect: soft blotchy
+   tonal variation across the scene, like hide rather than flat paint. */
+.elephant-skin-texture {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: soft-light;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    background-size: 400px 400px;
+}
+
 .elephant-glow {
     position: absolute;
     top: calc(50% + var(--parallax-y));
@@ -58,7 +71,7 @@
     width: 520px;
     height: 520px;
     transform: translate(-50%, -55%);
-    background: radial-gradient(circle, rgba(138, 51, 36, 0.35) 0%, rgba(138, 51, 36, 0) 70%);
+    background: radial-gradient(circle, rgba(131, 138, 148, 0.35) 0%, rgba(131, 138, 148, 0) 70%);
     pointer-events: none;
     animation: elephant-breathe 8s ease-in-out infinite;
     transition: left 0.4s ease-out, top 0.4s ease-out;
@@ -70,7 +83,10 @@
     50%      { opacity: 0.9;  transform: translate(-50%, -55%) scale(1.08); }
 }
 
-/* ---- Embers ------------------------------------------------------------ */
+/* ---- Embers -------------------------------------------------------------
+   Deliberately warm (--spark) against the grey scene — grey-on-grey embers
+   are invisible, which was the earlier bug. These are the only saturated
+   color allowed to move on the page, so they read as sparks/fireflies. */
 .elephant-embers {
     position: absolute;
     inset: 0;
@@ -83,7 +99,8 @@
     position: absolute;
     bottom: -5%;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--elephant-bright) 0%, rgba(178, 72, 47, 0) 70%);
+    background: radial-gradient(circle, var(--spark) 0%, rgba(224, 166, 72, 0) 72%);
+    filter: drop-shadow(0 0 3px rgba(224, 166, 72, 0.6));
     opacity: 0;
     animation-name: elephant-ember-rise;
     animation-timing-function: ease-in;
@@ -92,8 +109,8 @@
 
 @keyframes elephant-ember-rise {
     0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
-    8%   { opacity: 0.85; }
-    80%  { opacity: 0.35; }
+    8%   { opacity: 0.95; }
+    80%  { opacity: 0.4; }
     100% { transform: translate(var(--drift), -115vh) scale(1); opacity: 0; }
 }
 
@@ -109,11 +126,11 @@
     width: 100%;
     max-width: 360px;
     padding: 40px 36px 32px;
-    background: linear-gradient(180deg, var(--ink-raised) 0%, #120f0c 100%);
+    background: linear-gradient(180deg, var(--ink-raised) 0%, #0c0d0f 100%);
     border: 1px solid var(--ash);
     border-radius: 2px;
     box-shadow:
-        0 0 0 1px rgba(156, 132, 70, 0.08),
+        0 0 0 1px rgba(179, 146, 90, 0.08),
         0 24px 60px rgba(0, 0, 0, 0.55);
     text-align: center;
     animation: elephant-card-in 0.6s ease-out;
@@ -159,7 +176,7 @@
 }
 
 .elephant-sigil-core {
-    fill: var(--elephant-bright);
+    fill: var(--spark);
     stroke: none;
     opacity: 0.85;
     animation: elephant-sigil-pulse 4s ease-in-out infinite;
@@ -220,7 +237,7 @@
 
 .elephant-field input:focus-visible {
     border-color: var(--brass);
-    box-shadow: 0 0 0 2px rgba(156, 132, 70, 0.25);
+    box-shadow: 0 0 0 2px rgba(179, 146, 90, 0.25);
 }
 
 .elephant-field input::placeholder {
@@ -252,13 +269,13 @@
 }
 
 .elephant-button-primary {
-    background: linear-gradient(180deg, var(--elephant-bright) 0%, var(--elephant) 100%);
-    border: 1px solid var(--elephant-bright);
-    color: #f2e6d3;
+    background: linear-gradient(180deg, #c99a55 0%, var(--brass) 100%);
+    border: 1px solid var(--brass);
+    color: #1a1508;
 }
 
 .elephant-button-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #c25636 0%, var(--elephant-bright) 100%);
+    background: linear-gradient(180deg, #d9ab63 0%, #c99a55 100%);
     transform: translateY(-1px);
 }
 
@@ -269,7 +286,7 @@
 }
 
 .elephant-button-ghost:hover:not(:disabled) {
-    border-color: var(--brass);
+    border-color: var(--elephant-bright);
     color: var(--parchment);
     transform: translateY(-1px);
 }
