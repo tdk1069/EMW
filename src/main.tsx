@@ -19,7 +19,7 @@ createRoot(document.getElementById('root')!).render(
 			name: 'EleUI2', 
 			filename: 'EleUI2.mpackage', 
 			url: eleUiPackage, 
-			version: '1.95.1', 
+			version: '1.96', 
 			removable: false },
             ],
             Landing: EleLanding,
