@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@mudlet/mudlet-web/styles.css';
 import { MudletWebApp } from '@mudlet/mudlet-web';
 
-import eleUiPackage from './assets/EleUI3.mpackage?url';
+import eleUiPackage from './EleUI2.mpackage?url';
 import { EleLanding } from './brand/EleLanding';
 
 createRoot(document.getElementById('root')!).render(
@@ -16,10 +16,10 @@ createRoot(document.getElementById('root')!).render(
             // Exactly these — a brand list replaces the stock defaults entirely.
             packages: [
                 { 
-			name: 'EleUI3', 
-			filename: 'EleUI3.mpackage', 
+			name: 'EleUI2', 
+			filename: 'EleUI2.mpackage', 
 			url: eleUiPackage, 
-			version: '0.1.0', 
+			version: '1.95', 
 			removable: false },
             ],
             Landing: EleLanding,
